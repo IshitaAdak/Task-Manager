@@ -17,7 +17,7 @@ model EmployeeProfile {
 
 model Designation {
   id              Int               @id @default(autoincrement())
-  name            String
+  name            String            @unique
   isActive        Boolean           @default(true)
   employeeProfile EmployeeProfile[]
   createdAt       DateTime          @default(now())
