@@ -4,9 +4,13 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ConfigModule } from '@nestjs/config';
-import { DesignationModule } from './designation/designation.module.js';
+
 import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
+import { DesignationModule } from './modules/designation/designation.module.js';
+import { UserModule } from './modules/user/user.module.js';
+import { AuthenticationModule } from './modules/authentication/authentication.module.js';
+
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -25,6 +29,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     PrismaModule,
     DesignationModule,
+    UserModule,
+    AuthenticationModule,
   ],
   controllers: [AppController],
   providers: [AppService,ResponseInterceptor,HttpExceptionFilter],
