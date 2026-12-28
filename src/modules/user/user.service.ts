@@ -1,7 +1,8 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service.js';
+
 import { UserDto } from './dto/user.dto.js';
 import {hash} from 'bcrypt'
+import { PrismaService } from '../../prisma/prisma.service.js';
 @Injectable()
 export class UserService {
     constructor(private prisma: PrismaService) { }

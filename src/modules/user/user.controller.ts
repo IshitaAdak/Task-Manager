@@ -2,7 +2,8 @@ import { Body, Controller, Param, Patch, Post } from '@nestjs/common';
 import { UserService } from './user.service.js';
 import { UserDto } from './dto/user.dto.js';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { ResponseMessage } from '../common/decorators/response-message.decorator.js';
+import { ResponseMessage } from '../../common/decorators/response-message.decorator.js';
+
 
 @ApiTags('User')
 @Controller('user')

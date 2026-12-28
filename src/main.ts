@@ -8,7 +8,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
-  const config = new DocumentBuilder().setTitle("Task Management API").build()
+  const config = new DocumentBuilder().setTitle("Task Management API").addBearerAuth().build()
   const document = SwaggerModule.createDocument(app, config)
   SwaggerModule.setup("api-docs",app,document)
   app.useGlobalPipes(new ValidationPipe({
