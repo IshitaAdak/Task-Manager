@@ -8,6 +8,7 @@ import { DesignationModule } from './designation/designation.module.js';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 
+
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
