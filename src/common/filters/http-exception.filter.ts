@@ -13,7 +13,12 @@ export class HttpExceptionFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
+ console.error(exception);
 
+ if (exception instanceof Error) {
+   console.error('Error Message:', exception.message);
+   console.error('Stack Trace:', exception.stack);
+ }
     const statusCode =
       exception instanceof HttpException
         ? exception.getStatus()

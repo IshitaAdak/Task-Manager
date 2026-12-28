@@ -4,12 +4,10 @@ import { ValidationPipe } from '@nestjs/common';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import helmet from 'helmet'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
-  // app.use(helmet())
   const config = new DocumentBuilder().setTitle("Task Management API").build()
   const document = SwaggerModule.createDocument(app, config)
   SwaggerModule.setup("api-docs",app,document)
