@@ -1,11 +1,14 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post, UseGuards } from '@nestjs/common';
 import { DesignationService } from './designation.service.js';
 import { DesignationDto } from './dto/designation.dto.js';
 
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResponseMessage } from '../../common/decorators/response-message.decorator.js';
+import { AuthGuard } from '../../common/guard/auth.guard.js';
 
 @ApiTags('Designation')
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard)
 @Controller('designation')
 export class DesignationController {
   constructor(private designationService: DesignationService) {}
