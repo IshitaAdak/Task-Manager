@@ -5,10 +5,13 @@ import { DesignationDto } from './dto/designation.dto.js';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResponseMessage } from '../../common/decorators/response-message.decorator.js';
 import { AuthGuard } from '../../common/guard/auth.guard.js';
+import { RoleGuard } from '../../common/guard/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorators.js';
 
 @ApiTags('Designation')
   @ApiBearerAuth()
-  @UseGuards(AuthGuard)
+@UseGuards(AuthGuard, RoleGuard)
+@Roles(1)
 @Controller('designation')
 export class DesignationController {
   constructor(private designationService: DesignationService) {}
